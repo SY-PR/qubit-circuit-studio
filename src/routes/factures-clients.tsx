@@ -1,0 +1,185 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Search, Calendar, Tag, Send, Users, Eye, ChevronDown, Mail, Info } from "lucide-react";
+import { AppShell } from "@/components/app-shell";
+import { euro, facturesClients, facturesClientsKpi, type Statut } from "@/data/mock";
+
+export const Route = createFileRoute("/factures-clients")({
+  head: () => ({
+    meta: [
+      { title: "Factures clients — Pennylane" },
+      {
+        name: "description",
+        content: "Créez, importez et suivez vos factures clients : encaissées, à venir ou en retard.",
+      },
+      { property: "og:title", content: "Factures clients — Pennylane" },
+      { property: "og:description", content: "Suivi des factures clients et des encaissements." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: FacturesClientsPage,
+});
+
+const statutStyle: Record<Statut, string> = {
+  Encaissée: "bg-success/10 text-success",
+  "À venir": "bg-accent text-accent-foreground",
+  "À traiter": "bg-warning/20 text-warning-foreground",
+  "En retard": "bg-destructive/10 text-destructive",
+};
+
+const tabs = ["Toutes", "À traiter", "À venir", "En retard", "Encaissée"] as const;
+
+function FacturesClientsPage() {
+  const [tab, setTab] = useState<(typeof tabs)[number]>("Toutes");
+  const [menu, setMenu] = useState(false);
+  const rows = tab === "Toutes" ? facturesClients : facturesClients.filter((f) => f.statut === tab);
+
+  return (
+    <AppShell>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-bold tracking-tight">Factures clients</h1>
+        <div className="flex items-center gap-2">
+          <button className="rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-secondary">
+            Importer des factures
+          </button>
+          <div className="relative flex">
+            <button className="rounded-l-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+              + Créer une facture
+            </button>
+            <button
+              onClick={() => setMenu((m) => !m)}
+              aria-label="Plus d'options"
+              className="rounded-r-md border-l border-primary-foreground/20 bg-primary px-2 text-primary-foreground hover:opacity-90"
+            >
+              <ChevronDown className="size-4" />
+            </button>
+            {menu && (
+              <div className="absolute right-0 top-11 z-10 w-64 rounded-md border border-border bg-popover py-1 text-sm shadow-lg">
+                {["Créer un avoir", "Créer un pro forma", "Créer un brouillon de facture via excel"].map(
+                  (i) => (
+                    <button key={i} className="block w-full px-3 py-2 text-left hover:bg-secondary">
+                      {i}
+                    </button>
+                  ),
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-3">
+        {[
+          ["CA Facturé", facturesClientsKpi.caFacture],
+          ["CA encaissé", facturesClientsKpi.caEncaisse],
+          ["Factures en retard", facturesClientsKpi.enRetard],
+        ].map(([label, value]) => (
+          <div
+            key={label as string}
+            className="rounded-xl border border-border bg-card px-5 py-3"
+            style={{ boxShadow: "var(--shadow-card)" }}
+          >
+            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+              {label as string} <Info className="size-3" />
+            </p>
+            <p className="mt-1 text-lg font-semibold">
+              {euro(value as number)} <span className="text-xs text-muted-foreground">HT</span>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground">
+          <Search className="size-4" /> Rechercher une facture...
+        </span>
+        <button className="flex items-center gap-1.5 rounded-md border border-primary/40 bg-accent px-3 py-1.5 text-sm text-accent-foreground">
+          <Calendar className="size-3.5" /> 09/08/2023 - 09/08/2024
+        </button>
+        {[
+          [Tag, "Statut"],
+          [Calendar, "Échéance"],
+          [Send, "Envoi"],
+          [Users, "Clients"],
+        ].map(([Icon, label]) => {
+          const I = Icon as typeof Tag;
+          return (
+            <button
+              key={label as string}
+              className="flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm hover:bg-secondary"
+            >
+              <I className="size-3.5" /> {label as string}
+            </button>
+          );
+        })}
+        <button className="ml-auto flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm">
+          <Eye className="size-3.5" /> Affichage
+        </button>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-5 border-b border-border text-sm">
+        {tabs.map((t) => {
+          const count =
+            t === "Toutes"
+              ? facturesClients.length
+              : facturesClients.filter((f) => f.statut === t).length;
+          return (
+            <button
+              key={t}
+              onClick={() => setTab(t)}
+              className={`-mb-px flex items-center gap-2 border-b-2 pb-2.5 ${
+                tab === t
+                  ? "border-primary font-semibold text-foreground"
+                  : "border-transparent text-muted-foreground"
+              }`}
+            >
+              {t}
+              <span className="rounded bg-secondary px-1.5 py-0.5 text-[11px] font-medium">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="mt-4 overflow-x-auto rounded-xl border border-border bg-card"
+        style={{ boxShadow: "var(--shadow-card)" }}
+      >
+        <table className="w-full min-w-[860px] text-sm">
+          <thead className="border-b border-border text-xs text-muted-foreground">
+            <tr>
+              <th className="px-4 py-3 text-left font-medium">Statut</th>
+              <th className="px-4 py-3 text-left font-medium">Envoi</th>
+              <th className="px-4 py-3 text-left font-medium">Émission</th>
+              <th className="px-4 py-3 text-left font-medium">Échéance</th>
+              <th className="px-4 py-3 text-left font-medium">Client</th>
+              <th className="px-4 py-3 text-left font-medium">Numéro</th>
+              <th className="px-4 py-3 text-right font-medium">Montant TTC</th>
+              <th className="px-4 py-3 text-right font-medium">Restant dû TTC</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {rows.map((f) => (
+              <tr key={f.numero} className="hover:bg-secondary/60">
+                <td className="px-4 py-3">
+                  <span className={`rounded px-2 py-1 text-xs font-medium ${statutStyle[f.statut]}`}>
+                    {f.statut}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-muted-foreground">
+                  <Mail className="size-4" />
+                </td>
+                <td className="px-4 py-3">{f.emission}</td>
+                <td className="px-4 py-3">{f.echeance}</td>
+                <td className="px-4 py-3 font-medium">{f.client}</td>
+                <td className="px-4 py-3 text-muted-foreground">{f.numero}</td>
+                <td className="px-4 py-3 text-right font-medium">{euro(f.montant)}</td>
+                <td className="px-4 py-3 text-right">{euro(f.restant)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </AppShell>
+  );
+}
