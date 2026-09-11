@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConnexionsBancairesRouteImport } from './routes/connexions-bancaires'
+import { Route as FacturesClientsRouteImport } from './routes/factures-clients'
+import { Route as FacturesFournisseursRouteImport } from './routes/factures-fournisseurs'
+import { Route as TransactionsRouteImport } from './routes/transactions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnexionsBancairesRoute = ConnexionsBancairesRouteImport.update({
+  id: '/connexions-bancaires',
+  path: '/connexions-bancaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacturesClientsRoute = FacturesClientsRouteImport.update({
+  id: '/factures-clients',
+  path: '/factures-clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacturesFournisseursRoute = FacturesFournisseursRouteImport.update({
+  id: '/factures-fournisseurs',
+  path: '/factures-fournisseurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsRoute = TransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/factures-clients': typeof FacturesClientsRoute
+  '/factures-fournisseurs': typeof FacturesFournisseursRoute
+  '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/factures-clients': typeof FacturesClientsRoute
+  '/factures-fournisseurs': typeof FacturesFournisseursRoute
+  '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/factures-clients': typeof FacturesClientsRoute
+  '/factures-fournisseurs': typeof FacturesFournisseursRoute
+  '/transactions': typeof TransactionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/connexions-bancaires'
+    | '/factures-clients'
+    | '/factures-fournisseurs'
+    | '/transactions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/connexions-bancaires'
+    | '/factures-clients'
+    | '/factures-fournisseurs'
+    | '/transactions'
+  id:
+    | '__root__'
+    | '/'
+    | '/connexions-bancaires'
+    | '/factures-clients'
+    | '/factures-fournisseurs'
+    | '/transactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConnexionsBancairesRoute: typeof ConnexionsBancairesRoute
+  FacturesClientsRoute: typeof FacturesClientsRoute
+  FacturesFournisseursRoute: typeof FacturesFournisseursRoute
+  TransactionsRoute: typeof TransactionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connexions-bancaires': {
+      id: '/connexions-bancaires'
+      path: '/connexions-bancaires'
+      fullPath: '/connexions-bancaires'
+      preLoaderRoute: typeof ConnexionsBancairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factures-clients': {
+      id: '/factures-clients'
+      path: '/factures-clients'
+      fullPath: '/factures-clients'
+      preLoaderRoute: typeof FacturesClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/factures-fournisseurs': {
+      id: '/factures-fournisseurs'
+      path: '/factures-fournisseurs'
+      fullPath: '/factures-fournisseurs'
+      preLoaderRoute: typeof FacturesFournisseursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions': {
+      id: '/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof TransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConnexionsBancairesRoute: ConnexionsBancairesRoute,
+  FacturesClientsRoute: FacturesClientsRoute,
+  FacturesFournisseursRoute: FacturesFournisseursRoute,
+  TransactionsRoute: TransactionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
