@@ -1,24 +1,29 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
   ChevronDown,
   CreditCard,
   FileText,
+  FolderClosed,
   Home,
   LineChart,
   Megaphone,
   Menu,
   MoreHorizontal,
+  PenLine,
   Receipt,
+  ScanEye,
   Settings,
   ShoppingCart,
   Landmark,
+  Euro,
+  BarChart4,
   Search,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
-const nav = [
+const gestionNav = [
   { to: "/", label: "Accueil", icon: Home },
   { to: "/transactions", label: "Transactions", icon: Landmark },
   { to: "/compte-pro", label: "Compte Pro", icon: CreditCard },
@@ -29,8 +34,21 @@ const nav = [
   { to: "/connexions-bancaires", label: "Paramètres", icon: Settings },
 ] as const;
 
+const comptaNav = [
+  { to: "/saisie", label: "Saisie", icon: PenLine },
+  { to: "/revision", label: "Révision", icon: ScanEye },
+  { to: "/fiscalite", label: "Fiscalité", icon: Euro },
+  { to: "/etats-financiers", label: "États financiers", icon: BarChart4 },
+  { to: "/dossier-client", label: "Dossier du client", icon: FolderClosed },
+] as const;
+
+const comptaPaths = comptaNav.map((n) => n.to) as readonly string[];
+
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  const compta = comptaPaths.includes(pathname);
+  const nav = compta ? comptaNav : gestionNav;
 
   return (
     <div
@@ -45,10 +63,30 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="mx-2 mb-4 grid grid-cols-2 rounded-md bg-sidebar-foreground/10 p-0.5 text-xs">
-        <button className="rounded-[5px] py-1.5 font-medium text-sidebar-foreground/80">
+        <button
+          onClick={() => {
+            navigate({ to: "/saisie" });
+            onNavigate?.();
+          }}
+          className={
+            compta
+              ? "rounded-[5px] bg-card py-1.5 font-semibold text-brand-deep"
+              : "rounded-[5px] py-1.5 font-medium text-sidebar-foreground/80"
+          }
+        >
           Comptabilité
         </button>
-        <button className="rounded-[5px] bg-card py-1.5 font-semibold text-brand-deep">
+        <button
+          onClick={() => {
+            navigate({ to: "/" });
+            onNavigate?.();
+          }}
+          className={
+            compta
+              ? "rounded-[5px] py-1.5 font-medium text-sidebar-foreground/80"
+              : "rounded-[5px] bg-card py-1.5 font-semibold text-brand-deep"
+          }
+        >
           Gestion
         </button>
       </div>
@@ -72,10 +110,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </Link>
           );
         })}
-        <button className="mt-1 flex items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/85 hover:bg-sidebar-foreground/10">
-          <MoreHorizontal className="size-4" />
-          Plus
-        </button>
+        {!compta && (
+          <button className="mt-1 flex items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/85 hover:bg-sidebar-foreground/10">
+            <MoreHorizontal className="size-4" />
+            Plus
+          </button>
+        )}
       </nav>
 
       <div className="flex items-center gap-2 px-3 pt-4 text-xs text-sidebar-foreground/70">

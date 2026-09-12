@@ -13,9 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalytiqueRouteImport } from './routes/analytique'
 import { Route as CompteProRouteImport } from './routes/compte-pro'
 import { Route as ConnexionsBancairesRouteImport } from './routes/connexions-bancaires'
+import { Route as DossierClientRouteImport } from './routes/dossier-client'
+import { Route as EtatsFinanciersRouteImport } from './routes/etats-financiers'
 import { Route as FacturesClientsRouteImport } from './routes/factures-clients'
 import { Route as FacturesFournisseursRouteImport } from './routes/factures-fournisseurs'
+import { Route as FiscaliteRouteImport } from './routes/fiscalite'
 import { Route as RapportsRouteImport } from './routes/rapports'
+import { Route as RevisionRouteImport } from './routes/revision'
+import { Route as SaisieRouteImport } from './routes/saisie'
 import { Route as TransactionsRouteImport } from './routes/transactions'
 
 const IndexRoute = IndexRouteImport.update({
@@ -38,6 +43,16 @@ const ConnexionsBancairesRoute = ConnexionsBancairesRouteImport.update({
   path: '/connexions-bancaires',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DossierClientRoute = DossierClientRouteImport.update({
+  id: '/dossier-client',
+  path: '/dossier-client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EtatsFinanciersRoute = EtatsFinanciersRouteImport.update({
+  id: '/etats-financiers',
+  path: '/etats-financiers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FacturesClientsRoute = FacturesClientsRouteImport.update({
   id: '/factures-clients',
   path: '/factures-clients',
@@ -48,9 +63,24 @@ const FacturesFournisseursRoute = FacturesFournisseursRouteImport.update({
   path: '/factures-fournisseurs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FiscaliteRoute = FiscaliteRouteImport.update({
+  id: '/fiscalite',
+  path: '/fiscalite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RapportsRoute = RapportsRouteImport.update({
   id: '/rapports',
   path: '/rapports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisionRoute = RevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaisieRoute = SaisieRouteImport.update({
+  id: '/saisie',
+  path: '/saisie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TransactionsRoute = TransactionsRouteImport.update({
@@ -64,9 +94,14 @@ export interface FileRoutesByFullPath {
   '/analytique': typeof AnalytiqueRoute
   '/compte-pro': typeof CompteProRoute
   '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/dossier-client': typeof DossierClientRoute
+  '/etats-financiers': typeof EtatsFinanciersRoute
   '/factures-clients': typeof FacturesClientsRoute
   '/factures-fournisseurs': typeof FacturesFournisseursRoute
+  '/fiscalite': typeof FiscaliteRoute
   '/rapports': typeof RapportsRoute
+  '/revision': typeof RevisionRoute
+  '/saisie': typeof SaisieRoute
   '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesByTo {
@@ -74,9 +109,14 @@ export interface FileRoutesByTo {
   '/analytique': typeof AnalytiqueRoute
   '/compte-pro': typeof CompteProRoute
   '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/dossier-client': typeof DossierClientRoute
+  '/etats-financiers': typeof EtatsFinanciersRoute
   '/factures-clients': typeof FacturesClientsRoute
   '/factures-fournisseurs': typeof FacturesFournisseursRoute
+  '/fiscalite': typeof FiscaliteRoute
   '/rapports': typeof RapportsRoute
+  '/revision': typeof RevisionRoute
+  '/saisie': typeof SaisieRoute
   '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesById {
@@ -85,9 +125,14 @@ export interface FileRoutesById {
   '/analytique': typeof AnalytiqueRoute
   '/compte-pro': typeof CompteProRoute
   '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/dossier-client': typeof DossierClientRoute
+  '/etats-financiers': typeof EtatsFinanciersRoute
   '/factures-clients': typeof FacturesClientsRoute
   '/factures-fournisseurs': typeof FacturesFournisseursRoute
+  '/fiscalite': typeof FiscaliteRoute
   '/rapports': typeof RapportsRoute
+  '/revision': typeof RevisionRoute
+  '/saisie': typeof SaisieRoute
   '/transactions': typeof TransactionsRoute
 }
 export interface FileRouteTypes {
@@ -97,9 +142,14 @@ export interface FileRouteTypes {
     | '/analytique'
     | '/compte-pro'
     | '/connexions-bancaires'
+    | '/dossier-client'
+    | '/etats-financiers'
     | '/factures-clients'
     | '/factures-fournisseurs'
+    | '/fiscalite'
     | '/rapports'
+    | '/revision'
+    | '/saisie'
     | '/transactions'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -107,9 +157,14 @@ export interface FileRouteTypes {
     | '/analytique'
     | '/compte-pro'
     | '/connexions-bancaires'
+    | '/dossier-client'
+    | '/etats-financiers'
     | '/factures-clients'
     | '/factures-fournisseurs'
+    | '/fiscalite'
     | '/rapports'
+    | '/revision'
+    | '/saisie'
     | '/transactions'
   id:
     | '__root__'
@@ -117,9 +172,14 @@ export interface FileRouteTypes {
     | '/analytique'
     | '/compte-pro'
     | '/connexions-bancaires'
+    | '/dossier-client'
+    | '/etats-financiers'
     | '/factures-clients'
     | '/factures-fournisseurs'
+    | '/fiscalite'
     | '/rapports'
+    | '/revision'
+    | '/saisie'
     | '/transactions'
   fileRoutesById: FileRoutesById
 }
@@ -128,9 +188,14 @@ export interface RootRouteChildren {
   AnalytiqueRoute: typeof AnalytiqueRoute
   CompteProRoute: typeof CompteProRoute
   ConnexionsBancairesRoute: typeof ConnexionsBancairesRoute
+  DossierClientRoute: typeof DossierClientRoute
+  EtatsFinanciersRoute: typeof EtatsFinanciersRoute
   FacturesClientsRoute: typeof FacturesClientsRoute
   FacturesFournisseursRoute: typeof FacturesFournisseursRoute
+  FiscaliteRoute: typeof FiscaliteRoute
   RapportsRoute: typeof RapportsRoute
+  RevisionRoute: typeof RevisionRoute
+  SaisieRoute: typeof SaisieRoute
   TransactionsRoute: typeof TransactionsRoute
 }
 
@@ -164,6 +229,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnexionsBancairesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dossier-client': {
+      id: '/dossier-client'
+      path: '/dossier-client'
+      fullPath: '/dossier-client'
+      preLoaderRoute: typeof DossierClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/etats-financiers': {
+      id: '/etats-financiers'
+      path: '/etats-financiers'
+      fullPath: '/etats-financiers'
+      preLoaderRoute: typeof EtatsFinanciersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/factures-clients': {
       id: '/factures-clients'
       path: '/factures-clients'
@@ -178,11 +257,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FacturesFournisseursRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fiscalite': {
+      id: '/fiscalite'
+      path: '/fiscalite'
+      fullPath: '/fiscalite'
+      preLoaderRoute: typeof FiscaliteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rapports': {
       id: '/rapports'
       path: '/rapports'
       fullPath: '/rapports'
       preLoaderRoute: typeof RapportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revision': {
+      id: '/revision'
+      path: '/revision'
+      fullPath: '/revision'
+      preLoaderRoute: typeof RevisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saisie': {
+      id: '/saisie'
+      path: '/saisie'
+      fullPath: '/saisie'
+      preLoaderRoute: typeof SaisieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/transactions': {
@@ -200,9 +300,14 @@ const rootRouteChildren: RootRouteChildren = {
   AnalytiqueRoute: AnalytiqueRoute,
   CompteProRoute: CompteProRoute,
   ConnexionsBancairesRoute: ConnexionsBancairesRoute,
+  DossierClientRoute: DossierClientRoute,
+  EtatsFinanciersRoute: EtatsFinanciersRoute,
   FacturesClientsRoute: FacturesClientsRoute,
   FacturesFournisseursRoute: FacturesFournisseursRoute,
+  FiscaliteRoute: FiscaliteRoute,
   RapportsRoute: RapportsRoute,
+  RevisionRoute: RevisionRoute,
+  SaisieRoute: SaisieRoute,
   TransactionsRoute: TransactionsRoute,
 }
 export const routeTree = rootRouteImport
