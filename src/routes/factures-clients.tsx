@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, Calendar, Tag, Send, Users, Eye, ChevronDown, Mail, Info } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { DropZone, SidePanel } from "@/components/side-panel";
 import { euro, facturesClients, facturesClientsKpi, type Statut } from "@/data/mock";
 
 export const Route = createFileRoute("/factures-clients")({
@@ -33,6 +34,7 @@ const tabs = ["Toutes", "À traiter", "À venir", "En retard", "Encaissée"] as 
 function FacturesClientsPage() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Toutes");
   const [menu, setMenu] = useState(false);
+  const [importOpen, setImport_] = useState(false);
   const rows = tab === "Toutes" ? facturesClients : facturesClients.filter((f) => f.statut === tab);
 
   return (
@@ -40,7 +42,10 @@ function FacturesClientsPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Factures clients</h1>
         <div className="flex items-center gap-2">
-          <button className="rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-secondary">
+          <button
+            onClick={() => setImport_(true)}
+            className="rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-secondary"
+          >
             Importer des factures
           </button>
           <div className="relative flex">
@@ -180,6 +185,37 @@ function FacturesClientsPage() {
           </tbody>
         </table>
       </div>
+
+      <SidePanel
+        open={importOpen}
+        onClose={() => setImport_(false)}
+        title="Importer des factures"
+        actions={
+          <>
+            <button
+              onClick={() => setImport_(false)}
+              className="rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary"
+            >
+              Annuler
+            </button>
+            <button className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
+              Enregistrer
+            </button>
+          </>
+        }
+      >
+        <DropZone hint="Vous pouvez également utiliser le bouton « Ajouter ». Formats acceptés : .PDF, .PNG ou .JPG." />
+        <div className="mt-4 rounded-lg border border-primary/30 bg-accent p-4 text-sm text-accent-foreground">
+          <p className="font-semibold">Gagnez du temps sur l'import</p>
+          <p className="mt-1 text-xs">
+            Transfert par e-mail, connexion par API, synchronisation Drive ou Dropbox : Pennylane vous aide à
+            rassembler vos factures encore plus rapidement !
+          </p>
+          <button className="mt-3 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium">
+            Paramétrer l'import automatique
+          </button>
+        </div>
+      </SidePanel>
     </AppShell>
   );
 }

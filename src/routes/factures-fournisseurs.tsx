@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, Calendar, Users, Percent, FileInput, Euro, Eye } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { DropZone, SidePanel } from "@/components/side-panel";
 import { euro, facturesFournisseurs } from "@/data/mock";
 
 export const Route = createFileRoute("/factures-fournisseurs")({
@@ -36,6 +37,7 @@ const sousMenu = {
 
 function FacturesFournisseursPage() {
   const [exercice] = useState("Exercice 2023-2024");
+  const [importOpen, setImportOpen] = useState(false);
 
   return (
     <AppShell>
@@ -75,7 +77,10 @@ function FacturesFournisseursPage() {
                 {exercice}
               </span>
             </div>
-            <button className="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            <button
+              onClick={() => setImportOpen(true)}
+              className="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
               Importer des factures
             </button>
           </div>
@@ -145,6 +150,19 @@ function FacturesFournisseursPage() {
           </div>
         </div>
       </div>
+
+      <SidePanel
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        title="Importer des factures fournisseurs"
+        actions={
+          <button className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
+            Enregistrer
+          </button>
+        }
+      >
+        <DropZone hint="Formats acceptés : .PDF, .PNG ou .JPG. Les factures sont pré-traitées automatiquement." />
+      </SidePanel>
     </AppShell>
   );
 }
