@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, Calendar, Users, Percent, FileInput, Euro, Eye } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { DropZone, SidePanel } from "@/components/side-panel";
 import { euro, facturesFournisseurs } from "@/data/mock";
 
 export const Route = createFileRoute("/factures-fournisseurs")({
@@ -75,7 +76,10 @@ function FacturesFournisseursPage() {
                 {exercice}
               </span>
             </div>
-            <button className="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            <button
+              onClick={() => setImportOpen(true)}
+              className="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
               Importer des factures
             </button>
           </div>
