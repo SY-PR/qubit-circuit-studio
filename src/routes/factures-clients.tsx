@@ -40,7 +40,10 @@ function FacturesClientsPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Factures clients</h1>
         <div className="flex items-center gap-2">
-          <button className="rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-secondary">
+          <button
+            onClick={() => setImport_(true)}
+            className="rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-secondary"
+          >
             Importer des factures
           </button>
           <div className="relative flex">
