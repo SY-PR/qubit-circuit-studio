@@ -33,6 +33,7 @@ const tabs = ["Toutes", "À traiter", "À venir", "En retard", "Encaissée"] as 
 function FacturesClientsPage() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Toutes");
   const [menu, setMenu] = useState(false);
+  const [importOpen, setImport_] = useState(false);
   const rows = tab === "Toutes" ? facturesClients : facturesClients.filter((f) => f.statut === tab);
 
   return (
