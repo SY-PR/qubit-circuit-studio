@@ -1,5 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+  ArrowLeftRight,
   Bell,
   ChevronDown,
   CreditCard,
@@ -26,6 +27,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 const gestionNav = [
   { to: "/", label: "Accueil", icon: Home },
   { to: "/transactions", label: "Transactions", icon: Landmark },
+  { to: "/rapprochement", label: "Rapprochement", icon: ArrowLeftRight },
   { to: "/compte-pro", label: "Compte Pro", icon: CreditCard },
   { to: "/factures-fournisseurs", label: "Achats", icon: ShoppingCart },
   { to: "/factures-clients", label: "Ventes", icon: Receipt },

@@ -19,6 +19,7 @@ import { Route as FacturesClientsRouteImport } from './routes/factures-clients'
 import { Route as FacturesFournisseursRouteImport } from './routes/factures-fournisseurs'
 import { Route as FiscaliteRouteImport } from './routes/fiscalite'
 import { Route as RapportsRouteImport } from './routes/rapports'
+import { Route as RapprochementRouteImport } from './routes/rapprochement'
 import { Route as RevisionRouteImport } from './routes/revision'
 import { Route as SaisieRouteImport } from './routes/saisie'
 import { Route as TransactionsRouteImport } from './routes/transactions'
@@ -73,6 +74,11 @@ const RapportsRoute = RapportsRouteImport.update({
   path: '/rapports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RapprochementRoute = RapprochementRouteImport.update({
+  id: '/rapprochement',
+  path: '/rapprochement',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RevisionRoute = RevisionRouteImport.update({
   id: '/revision',
   path: '/revision',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/factures-fournisseurs': typeof FacturesFournisseursRoute
   '/fiscalite': typeof FiscaliteRoute
   '/rapports': typeof RapportsRoute
+  '/rapprochement': typeof RapprochementRoute
   '/revision': typeof RevisionRoute
   '/saisie': typeof SaisieRoute
   '/transactions': typeof TransactionsRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/factures-fournisseurs': typeof FacturesFournisseursRoute
   '/fiscalite': typeof FiscaliteRoute
   '/rapports': typeof RapportsRoute
+  '/rapprochement': typeof RapprochementRoute
   '/revision': typeof RevisionRoute
   '/saisie': typeof SaisieRoute
   '/transactions': typeof TransactionsRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/factures-fournisseurs': typeof FacturesFournisseursRoute
   '/fiscalite': typeof FiscaliteRoute
   '/rapports': typeof RapportsRoute
+  '/rapprochement': typeof RapprochementRoute
   '/revision': typeof RevisionRoute
   '/saisie': typeof SaisieRoute
   '/transactions': typeof TransactionsRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/factures-fournisseurs'
     | '/fiscalite'
     | '/rapports'
+    | '/rapprochement'
     | '/revision'
     | '/saisie'
     | '/transactions'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/factures-fournisseurs'
     | '/fiscalite'
     | '/rapports'
+    | '/rapprochement'
     | '/revision'
     | '/saisie'
     | '/transactions'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/factures-fournisseurs'
     | '/fiscalite'
     | '/rapports'
+    | '/rapprochement'
     | '/revision'
     | '/saisie'
     | '/transactions'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   FacturesFournisseursRoute: typeof FacturesFournisseursRoute
   FiscaliteRoute: typeof FiscaliteRoute
   RapportsRoute: typeof RapportsRoute
+  RapprochementRoute: typeof RapprochementRoute
   RevisionRoute: typeof RevisionRoute
   SaisieRoute: typeof SaisieRoute
   TransactionsRoute: typeof TransactionsRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RapportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rapprochement': {
+      id: '/rapprochement'
+      path: '/rapprochement'
+      fullPath: '/rapprochement'
+      preLoaderRoute: typeof RapprochementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/revision': {
       id: '/revision'
       path: '/revision'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   FacturesFournisseursRoute: FacturesFournisseursRoute,
   FiscaliteRoute: FiscaliteRoute,
   RapportsRoute: RapportsRoute,
+  RapprochementRoute: RapprochementRoute,
   RevisionRoute: RevisionRoute,
   SaisieRoute: SaisieRoute,
   TransactionsRoute: TransactionsRoute,
