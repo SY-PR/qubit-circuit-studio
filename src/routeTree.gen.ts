@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalytiqueRouteImport } from './routes/analytique'
 import { Route as CompteProRouteImport } from './routes/compte-pro'
 import { Route as ConnexionsBancairesRouteImport } from './routes/connexions-bancaires'
+import { Route as DevisRouteImport } from './routes/devis'
 import { Route as DossierClientRouteImport } from './routes/dossier-client'
 import { Route as EtatsFinanciersRouteImport } from './routes/etats-financiers'
 import { Route as FacturesClientsRouteImport } from './routes/factures-clients'
@@ -42,6 +43,11 @@ const CompteProRoute = CompteProRouteImport.update({
 const ConnexionsBancairesRoute = ConnexionsBancairesRouteImport.update({
   id: '/connexions-bancaires',
   path: '/connexions-bancaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevisRoute = DevisRouteImport.update({
+  id: '/devis',
+  path: '/devis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DossierClientRoute = DossierClientRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/analytique': typeof AnalytiqueRoute
   '/compte-pro': typeof CompteProRoute
   '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/devis': typeof DevisRoute
   '/dossier-client': typeof DossierClientRoute
   '/etats-financiers': typeof EtatsFinanciersRoute
   '/factures-clients': typeof FacturesClientsRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/analytique': typeof AnalytiqueRoute
   '/compte-pro': typeof CompteProRoute
   '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/devis': typeof DevisRoute
   '/dossier-client': typeof DossierClientRoute
   '/etats-financiers': typeof EtatsFinanciersRoute
   '/factures-clients': typeof FacturesClientsRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/analytique': typeof AnalytiqueRoute
   '/compte-pro': typeof CompteProRoute
   '/connexions-bancaires': typeof ConnexionsBancairesRoute
+  '/devis': typeof DevisRoute
   '/dossier-client': typeof DossierClientRoute
   '/etats-financiers': typeof EtatsFinanciersRoute
   '/factures-clients': typeof FacturesClientsRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/analytique'
     | '/compte-pro'
     | '/connexions-bancaires'
+    | '/devis'
     | '/dossier-client'
     | '/etats-financiers'
     | '/factures-clients'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/analytique'
     | '/compte-pro'
     | '/connexions-bancaires'
+    | '/devis'
     | '/dossier-client'
     | '/etats-financiers'
     | '/factures-clients'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/analytique'
     | '/compte-pro'
     | '/connexions-bancaires'
+    | '/devis'
     | '/dossier-client'
     | '/etats-financiers'
     | '/factures-clients'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   AnalytiqueRoute: typeof AnalytiqueRoute
   CompteProRoute: typeof CompteProRoute
   ConnexionsBancairesRoute: typeof ConnexionsBancairesRoute
+  DevisRoute: typeof DevisRoute
   DossierClientRoute: typeof DossierClientRoute
   EtatsFinanciersRoute: typeof EtatsFinanciersRoute
   FacturesClientsRoute: typeof FacturesClientsRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/connexions-bancaires'
       fullPath: '/connexions-bancaires'
       preLoaderRoute: typeof ConnexionsBancairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/devis': {
+      id: '/devis'
+      path: '/devis'
+      fullPath: '/devis'
+      preLoaderRoute: typeof DevisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dossier-client': {
@@ -320,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnalytiqueRoute: AnalytiqueRoute,
   CompteProRoute: CompteProRoute,
   ConnexionsBancairesRoute: ConnexionsBancairesRoute,
+  DevisRoute: DevisRoute,
   DossierClientRoute: DossierClientRoute,
   EtatsFinanciersRoute: EtatsFinanciersRoute,
   FacturesClientsRoute: FacturesClientsRoute,

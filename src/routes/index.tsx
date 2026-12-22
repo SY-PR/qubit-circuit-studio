@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, Receipt, Upload, BarChart3, Info, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { euro, kpis, transactions, facturesClients } from "@/data/mock";
+import { useDocuments } from "@/components/documents-context";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,6 +48,8 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 function Accueil() {
+  const { create } = useDocuments();
+  const navigate = useNavigate();
   const actions = [
     { icon: FileText, label: "Créer un devis" },
     { icon: Receipt, label: "Créer une facture client" },
@@ -56,15 +61,17 @@ function Accueil() {
       <h1 className="text-3xl font-bold tracking-tight">👋 Bienvenue, MAXIME !</h1>
 
       <div className="mt-5 flex flex-wrap gap-3">
-        {actions.map(({ icon: Icon, label }) => (
-          <button
+        {actions.map(({ icon: Icon, label }, i) => (
+          <Button
             key={label}
+            variant="outline"
+            onClick={() => i === 2 ? navigate({ to: "/factures-fournisseurs" }) : create(i === 0 ? "devis" : "facture")}
             className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium transition-colors hover:bg-secondary"
             style={{ boxShadow: "var(--shadow-card)" }}
           >
             <Icon className="size-4 text-primary" />
             {label}
-          </button>
+          </Button>
         ))}
       </div>
 

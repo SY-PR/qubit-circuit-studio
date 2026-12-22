@@ -4,6 +4,10 @@ import { Search, Calendar, Tag, Send, Users, Eye, ChevronDown, Mail, Info } from
 import { AppShell } from "@/components/app-shell";
 import { DropZone, SidePanel } from "@/components/side-panel";
 import { euro, facturesClients, facturesClientsKpi, type Statut } from "@/data/mock";
+import { useDocuments } from "@/components/documents-context";
+import { documentTotals, type DocumentKind } from "@/data/documents";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/factures-clients")({
   head: () => ({
@@ -35,7 +39,13 @@ function FacturesClientsPage() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Toutes");
   const [menu, setMenu] = useState(false);
   const [importOpen, setImport_] = useState(false);
-  const rows = tab === "Toutes" ? facturesClients : facturesClients.filter((f) => f.statut === tab);
+  const [files, setFiles] = useState<File[]>([]);
+  const [importNotice, setImportNotice] = useState("");
+  const [search, setSearch] = useState("");
+  const { documents, create, edit, notice } = useDocuments();
+  const added = documents.filter(d => d.kind !== "devis").map(d => ({ numero: d.number, client: d.client || "Client à renseigner", emission: d.date, echeance: d.due, montant: documentTotals(d.lines, d.discount).total * (d.kind === "avoir" ? -1 : 1), restant: documentTotals(d.lines, d.discount).total, statut: (d.status === "Brouillon" ? "À traiter" : "À venir") as Statut, document: d }));
+  const all = [...added, ...facturesClients];
+  const rows = all.filter(f => (tab === "Toutes" || f.statut === tab) && `${f.numero} ${f.client}`.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <AppShell>
@@ -49,23 +59,23 @@ function FacturesClientsPage() {
             Importer des factures
           </button>
           <div className="relative flex">
-            <button className="rounded-l-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            <Button onClick={() => create("facture")} className="rounded-r-none">
               + Créer une facture
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={() => setMenu((m) => !m)}
               aria-label="Plus d'options"
-              className="rounded-r-md border-l border-primary-foreground/20 bg-primary px-2 text-primary-foreground hover:opacity-90"
+              size="icon" className="rounded-l-none border-l border-primary-foreground/20"
             >
               <ChevronDown className="size-4" />
-            </button>
+            </Button>
             {menu && (
               <div className="absolute right-0 top-11 z-10 w-64 rounded-md border border-border bg-popover py-1 text-sm shadow-lg">
-                {["Créer un avoir", "Créer un pro forma", "Créer un brouillon de facture via excel"].map(
-                  (i) => (
-                    <button key={i} className="block w-full px-3 py-2 text-left hover:bg-secondary">
-                      {i}
-                    </button>
+                {([ ["devis", "Créer un devis"], ["avoir", "Créer un avoir"], ["proforma", "Créer un pro forma"] ] as [DocumentKind, string][]).map(
+                  ([kind, label]) => (
+                    <Button variant="ghost" key={kind} onClick={() => { create(kind); setMenu(false); }} className="w-full justify-start rounded-none px-3">
+                      {label}
+                    </Button>
                   ),
                 )}
               </div>
@@ -73,6 +83,8 @@ function FacturesClientsPage() {
           </div>
         </div>
       </div>
+
+      {(notice || importNotice) && <p role="status" className="mt-4 rounded-md border border-primary/20 bg-accent p-3 text-sm text-accent-foreground">{importNotice || notice}</p>}
 
       <div className="mt-4 flex flex-wrap gap-3">
         {[
@@ -96,9 +108,7 @@ function FacturesClientsPage() {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground">
-          <Search className="size-4" /> Rechercher une facture...
-        </span>
+        <div className="relative"><Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" /><Input value={search} onChange={e => setSearch(e.target.value)} aria-label="Rechercher une facture" placeholder="Rechercher une facture…" className="bg-card pl-9" /></div>
         <button className="flex items-center gap-1.5 rounded-md border border-primary/40 bg-accent px-3 py-1.5 text-sm text-accent-foreground">
           <Calendar className="size-3.5" /> 09/08/2023 - 09/08/2024
         </button>
@@ -127,8 +137,8 @@ function FacturesClientsPage() {
         {tabs.map((t) => {
           const count =
             t === "Toutes"
-              ? facturesClients.length
-              : facturesClients.filter((f) => f.statut === t).length;
+              ? all.length
+              : all.filter((f) => f.statut === t).length;
           return (
             <button
               key={t}
@@ -177,7 +187,7 @@ function FacturesClientsPage() {
                 <td className="px-4 py-3">{f.emission}</td>
                 <td className="px-4 py-3">{f.echeance}</td>
                 <td className="px-4 py-3 font-medium">{f.client}</td>
-                <td className="px-4 py-3 text-muted-foreground">{f.numero}</td>
+                <td className="px-4 py-3 text-muted-foreground">{"document" in f ? <Button variant="link" size="sm" onClick={() => edit(f.document)}>{f.numero}{f.document.status === "Brouillon" ? " · Brouillon" : ""}</Button> : f.numero}</td>
                 <td className="px-4 py-3 text-right font-medium">{euro(f.montant)}</td>
                 <td className="px-4 py-3 text-right">{euro(f.restant)}</td>
               </tr>
@@ -198,13 +208,11 @@ function FacturesClientsPage() {
             >
               Annuler
             </button>
-            <button className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
-              Enregistrer
-            </button>
+            <Button disabled={!files.length} onClick={() => { setImportNotice(`${files.length} document(s) ajouté(s) à traiter : ${files.map(f => f.name).join(", ")}`); setFiles([]); setImport_(false); }}>Importer</Button>
           </>
         }
       >
-        <DropZone hint="Vous pouvez également utiliser le bouton « Ajouter ». Formats acceptés : .PDF, .PNG ou .JPG." />
+        <DropZone onFilesChange={setFiles} hint="Formats acceptés : PDF, PNG et JPG." />
         <div className="mt-4 rounded-lg border border-primary/30 bg-accent p-4 text-sm text-accent-foreground">
           <p className="font-semibold">Gagnez du temps sur l'import</p>
           <p className="mt-1 text-xs">

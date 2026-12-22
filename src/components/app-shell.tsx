@@ -31,6 +31,7 @@ const gestionNav = [
   { to: "/compte-pro", label: "Compte Pro", icon: CreditCard },
   { to: "/factures-fournisseurs", label: "Achats", icon: ShoppingCart },
   { to: "/factures-clients", label: "Ventes", icon: Receipt },
+  { to: "/devis", label: "Devis", icon: FileText },
   { to: "/analytique", label: "Analytique", icon: LineChart },
   { to: "/rapports", label: "Rapports comptables", icon: FileText },
   { to: "/connexions-bancaires", label: "Paramètres", icon: Settings },
